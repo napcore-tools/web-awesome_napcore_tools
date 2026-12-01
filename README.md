@@ -50,6 +50,9 @@ npx playwright install chromium # browser for the end-to-end tests
 
 `npm install` also sets up a pre-commit hook that runs lint-staged and the end-to-end tests.
 
+With [mise](https://mise.jdx.dev/), `mise run bootstrap` does both steps with the Node.js
+version pinned in `mise.toml` (run `mise trust` once after cloning).
+
 ## Configuration
 
 Local work needs no configuration. These environment variables change the site:
@@ -74,6 +77,10 @@ PowerShell.
 | `npm run lint`            | ESLint; `npm run lint:fix` applies the fixes                                              |
 | `npm run format`          | Prettier check; `npm run format:fix` applies the fixes                                    |
 | `npm run sync:publiccode` | Refreshes the cached `publiccode.yml` files of the registry entries                       |
+
+With mise, `mise tasks` lists the same commands as tasks, such as `mise run dev`, plus
+`mise run check` for the checks of the PR workflow (format, lint, type-check, unit tests)
+and `mise run fix` for the Prettier and ESLint fixes.
 
 `feed.rss`, `llms.txt` and `llms-full.txt` exist only in a build. The OKF bundle is also
 served by the development server.

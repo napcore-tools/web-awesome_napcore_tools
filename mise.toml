@@ -1,0 +1,48 @@
+# Task shortcuts for development: `mise tasks` lists them, `mise run <task>` runs one.
+# Each task calls an npm script from package.json, so npm works the same without mise.
+#
+# Multi-step tasks use a list, not a multi-line string: on Windows mise runs inline
+# scripts with `cmd /c`, which executes only the first line.
+
+[tools]
+node = "24" # the version the GitHub workflows use
+
+[tasks.bootstrap]
+description = "Install dependencies, the pre-commit hook and Playwright Chromium for the e2e tests"
+run = ["npm install", "npx playwright install chromium"]
+
+[tasks.dev]
+description = "Development server at http://localhost:5173"
+run = "npm run dev"
+
+[tasks.build]
+description = "Production build into docs/.vitepress/dist"
+run = "npm run build"
+
+[tasks.preview]
+description = "Serve the production build"
+run = "npm run preview"
+
+[tasks.check]
+description = "The checks of the PR workflow: format, lint, type-check, unit tests"
+run = ["npm run format", "npm run lint", "npm run type-check", "npm run test:unit"]
+
+[tasks.fix]
+description = "Apply the Prettier and ESLint fixes"
+run = ["npm run format:fix", "npm run lint:fix"]
+
+[tasks.test]
+description = "Unit tests, then end-to-end tests against the development server"
+run = "npm test"
+
+[tasks."test:unit"]
+description = "Unit tests (Vitest)"
+run = "npm run test:unit"
+
+[tasks."test:e2e"]
+description = "End-to-end tests (Playwright)"
+run = "npm run test:e2e"
+
+[tasks."sync:publiccode"]
+description = "Refresh the cached publiccode.yml files of the registry entries"
+run = "npm run sync:publiccode"
