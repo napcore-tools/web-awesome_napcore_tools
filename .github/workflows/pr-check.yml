@@ -1,0 +1,66 @@
+# Checks every pull request against `main`: formatting, lint, types, unit tests
+# and a production build (which also runs the frontmatter and YAML validation).
+#
+# Uses `pull_request` (not `pull_request_target`), so pull requests from forks
+# run with a read-only token and no secrets.
+#
+# Pull requests opened by the "Sync publiccode.yml files" workflow use the
+# default GITHUB_TOKEN, and GitHub starts no workflows for those. Run this one
+# by hand on the `chore/sync-publiccode` branch from the Actions tab, or close
+# and reopen the pull request.
+name: PR check
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new push to the same pull request cancels the run still in progress.
+concurrency:
+  group: pr-check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        id: install
+        run: npm ci
+        env:
+          SKIP_INSTALL_SIMPLE_GIT_HOOKS: 1
+
+      # Once the install has worked, each step below runs even when an earlier
+      # one fails, so a single run reports every problem; the job still fails
+      # if any of them did.
+      - name: Format
+        run: npm run format
+
+      - name: Lint
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run lint
+
+      - name: Type check
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run type-check
+
+      - name: Unit tests
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run test:unit
+
+      - name: Build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run build
