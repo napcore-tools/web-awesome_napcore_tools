@@ -99,12 +99,19 @@ const statusLabel = computed(() => {
   }
 });
 
+// `URL.hostname` is always ASCII: "zügli.app" becomes "xn--zgli-0ra.app". Keep the host as
+// it is written in the frontmatter, provided it is the same host the link leads to.
+const getHost = (url: string, hostname: string): string => {
+  const written = url.match(/^https?:\/\/([^/?#:@\\]+)/i)?.[1];
+  return written && new URL(`https://${written}`).hostname === hostname ? written.toLowerCase() : hostname;
+};
+
 // Extract clean domain and path from URL for display
 const getLinkText = (url: string): string => {
   try {
     const urlObj = new URL(url);
     const path = urlObj.pathname === '/' ? '' : urlObj.pathname;
-    return urlObj.hostname.replace(/^www\./, '') + path;
+    return getHost(url, urlObj.hostname).replace(/^www\./, '') + path;
   } catch {
     return url;
   }

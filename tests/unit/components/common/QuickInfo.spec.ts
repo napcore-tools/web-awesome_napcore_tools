@@ -50,6 +50,13 @@ const mockTools = vi.hoisted(() => [
     website: 'https://example.com',
   },
   {
+    slug: 'idn-tool',
+    title: 'IDN Tool',
+    status: 'active',
+    website: 'https://www.zügli.app/',
+    demo: 'https://user@zügli.app/demo',
+  },
+  {
     slug: 'bare-tool',
     title: 'Bare Tool',
     status: 'active',
@@ -108,6 +115,20 @@ describe('QuickInfo Component', () => {
       // website is https://www.example.com/app → example.com/app
       expect(wrapper.text()).toContain('example.com/app');
       expect(wrapper.text()).not.toContain('www.example.com');
+    });
+
+    it('should show an internationalised domain as written, not as punycode', () => {
+      pageState.relativePath = 'tools/idn-tool.md';
+      const wrapper = mount(QuickInfo);
+      const website = wrapper.findAll('a')[0];
+      expect(website.text()).toBe('zügli.app');
+      expect(website.attributes('href')).toBe('https://www.zügli.app/');
+    });
+
+    it('should fall back to the parsed host when the written one is ambiguous', () => {
+      pageState.relativePath = 'tools/idn-tool.md';
+      const wrapper = mount(QuickInfo);
+      expect(wrapper.findAll('a')[1].text()).toBe('xn--zgli-0ra.app/demo');
     });
   });
 
