@@ -1,6 +1,6 @@
 <template>
   <div>
-    <img v-if="pc.logo" :src="githubBlobToRaw(pc.logo as string)" :alt="t.title" class="tool-logo" />
+    <img v-if="logoUrl" :src="logoUrl" :alt="t.title" class="tool-logo" />
 
     <p class="pc-notice">
       Metadata on this page is sourced automatically from the project's
@@ -206,10 +206,10 @@
       </ul>
     </template>
 
-    <template v-if="pcEn.screenshots?.length">
+    <template v-if="screenshotUrls.length">
       <h2>Screenshots</h2>
       <div class="screenshots-grid">
-        <a v-for="(src, i) in pcEn.screenshots as string[]" :key="i" :href="src" target="_blank">
+        <a v-for="(src, i) in screenshotUrls" :key="i" :href="src" target="_blank">
           <img :src="src" :alt="`Screenshot ${i + 1}`" class="screenshot" />
         </a>
       </div>
@@ -249,6 +249,7 @@ import { useData, withBase } from 'vitepress';
 import type { Tool } from '../../core/data-loaders/tools.data';
 import { resolveCategories } from '@/core/metadata/categories';
 import { resolveStandards } from '@/core/metadata/standards';
+import { publiccodeFileUrl, resolvePubliccodeAsset } from '@/core/utils/publiccodeUrls';
 
 const { params: p } = useData();
 
@@ -291,20 +292,18 @@ function depNames(list: unknown): string {
   return ((list as PubliccodeRecord[]) ?? []).map((d) => d.name as string).join(', ');
 }
 
-// GitHub blob URLs point to an HTML viewer, not the raw file — rewrite to raw.githubusercontent.com
-function githubBlobToRaw(url: string): string {
-  const m = url.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/(.+)$/);
-  return m ? `https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3]}` : url;
-}
+// Direct link to the source publiccode.yml; null for non-GitHub repositories.
+const fileUrl = computed(() => publiccodeFileUrl(t.value.repository));
 
-// Direct link to the source publiccode.yml. Built from the repository URL via the
-// blob→raw rewrite above; `HEAD` resolves to the repo's default branch, so we don't
-// need to know whether it's main or master. Null for non-GitHub repositories.
-const fileUrl = computed((): string | null => {
-  const repo = t.value.repository;
-  const m = repo?.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+?)\/?$/);
-  return m ? githubBlobToRaw(`https://github.com/${m[1]}/${m[2]}/blob/HEAD/publiccode.yml`) : null;
-});
+// `logo` and `screenshots` may be paths relative to the tool's repository, not to this site
+const logoUrl = computed(() =>
+  typeof pc.value.logo === 'string' ? resolvePubliccodeAsset(pc.value.logo, t.value.repository) : null
+);
+const screenshotUrls = computed((): string[] =>
+  ((pcEn.value.screenshots as unknown[]) ?? [])
+    .map((s) => (typeof s === 'string' ? resolvePubliccodeAsset(s, t.value.repository) : null))
+    .filter((s): s is string => s !== null)
+);
 
 function linkHost(url: string): string {
   try {
