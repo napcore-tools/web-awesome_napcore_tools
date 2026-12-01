@@ -125,8 +125,7 @@ for (const [slug, entry] of Object.entries(registry)) {
 // Write a Markdown summary, consumed as the pull-request body in CI (`body-path`)
 // and useful as a human-readable log locally. Always written, even on full
 // success, so the workflow's PR step always has a body file to read.
-const section = (title, items, render) =>
-  items.length ? `### ${title}\n\n${items.map(render).join('\n')}\n` : '';
+const section = (title, items, render) => (items.length ? `### ${title}\n\n${items.map(render).join('\n')}\n` : '');
 
 const summary = [
   '## publiccode.yml sync summary\n',
