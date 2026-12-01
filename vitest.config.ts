@@ -2,8 +2,23 @@ import { defineConfig } from 'vitest/config';
 import vue from '@vitejs/plugin-vue';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { spawnSync } from 'child_process';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+// Workaround for https://github.com/vitest-dev/vitest/issues/11872: on Windows, a Vitest
+// CLI started from a lowercase drive letter (`c:\…`, as VS Code terminals open the
+// project) loads two copies of its runtime and every suite fails with "Vitest failed to
+// find the runner". Run the same command again with the drive letter in upper case.
+const upperDrive = (p: string) => p.replace(/^[a-z]:/, (d) => d.toUpperCase());
+const cli = process.argv[1] ?? '';
+if (process.platform === 'win32' && /^[a-z]:/.test(cli) && path.basename(cli) === 'vitest.mjs') {
+  const result = spawnSync(process.execPath, [...process.execArgv, upperDrive(cli), ...process.argv.slice(2)], {
+    cwd: upperDrive(process.cwd()),
+    stdio: 'inherit',
+  });
+  process.exit(result.status ?? 1);
+}
 
 export default defineConfig({
   plugins: [vue({ template: { transformAssetUrls: false } })],
