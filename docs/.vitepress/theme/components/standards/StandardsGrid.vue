@@ -28,6 +28,7 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), {
   sortByCount: false,
+  textFilter: '',
 });
 
 // Every standard in standards.yaml with its tool count (0 when no tool lists it yet)

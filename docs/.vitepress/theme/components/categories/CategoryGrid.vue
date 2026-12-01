@@ -28,6 +28,7 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), {
   sortByCount: false,
+  textFilter: '',
 });
 
 // Calculate tool counts per category
