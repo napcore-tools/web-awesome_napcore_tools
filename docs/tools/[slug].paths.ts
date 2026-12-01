@@ -17,6 +17,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { loadPubliccode, loadRegistry, toolFromPubliccode } from '../.vitepress/core/data-loaders/tools.data';
+import { renderPubliccodeMarkdown } from '../.vitepress/core/utils/publiccodeMarkdown';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -59,6 +60,11 @@ export default {
           title: tool.title, // picked up by transformPageData in config.ts to set <title>
           tool, // full typed Tool object
           publiccode: publiccodeRecord, // sanitised publiccode.yml — for fields beyond Tool
+          // longDescription is Markdown; rendered here, at build time, with a restricted renderer.
+          // Kept out of Tool so the HTML does not reach the OKF bundle or llms.txt.
+          longDescriptionHtml: tool.longDescription
+            ? renderPubliccodeMarkdown(tool.longDescription, tool.repository)
+            : undefined,
         },
         // Search indexing for these file-less pages is handled separately, via
         // search.options.miniSearch._splitIntoSections (see core/search/publiccodeSearch.ts).

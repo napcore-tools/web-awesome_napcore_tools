@@ -12,7 +12,9 @@
 
     <p>{{ t.description }}</p>
 
-    <p v-if="t.longDescription">{{ t.longDescription }}</p>
+    <!-- Rendered at build time by renderPubliccodeMarkdown(), which escapes raw HTML -->
+    <!-- eslint-disable-next-line vue/no-v-html -->
+    <div v-if="longDescriptionHtml" v-html="longDescriptionHtml"></div>
 
     <template v-if="t.features?.length">
       <h2>Features</h2>
@@ -260,6 +262,7 @@ const t = computed((): Tool => (p.value?.tool as Tool) ?? ({} as Tool));
 const resolvedCategories = computed(() => resolveCategories(t.value.categories));
 const resolvedStandards = computed(() => resolveStandards(t.value.standards));
 const pc = computed((): PubliccodeRecord => (p.value?.publiccode as PubliccodeRecord) ?? {});
+const longDescriptionHtml = computed(() => p.value?.longDescriptionHtml as string | undefined);
 const pcEn = computed(
   (): PubliccodeRecord => ((pc.value?.description as PubliccodeRecord)?.en as PubliccodeRecord) ?? {}
 );

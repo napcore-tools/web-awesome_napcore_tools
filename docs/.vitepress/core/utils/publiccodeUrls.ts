@@ -30,6 +30,27 @@ export function publiccodeFileUrl(repository: string | undefined): string | null
   return gh ? `${RAW_HOST}/${gh.owner}/${gh.repo}/HEAD/publiccode.yml` : null;
 }
 
+/** A path relative to the repository root, or null if it is not one (or climbs out with `..`). */
+function repositoryPath(value: string): string | null {
+  if (value.startsWith('//') || /^[a-z][a-z\d+.-]*:/i.test(value)) return null;
+  const path = value.replace(/^\.?\//, '');
+  return path && !path.split('/').includes('..') ? path : null;
+}
+
+/**
+ * Resolves the target of a link in `longDescription`. http(s) and mailto links
+ * are kept; a path relative to the repository becomes a link to that file on
+ * GitHub. Null for anything else, including `#anchors`, which point into the
+ * project's own README rather than our page.
+ */
+export function resolvePubliccodeLink(href: string, repository: string | undefined): string | null {
+  if (/^(https?:\/\/|mailto:)/i.test(href)) return href;
+  if (href.startsWith('#')) return null;
+  const path = repositoryPath(href);
+  const gh = githubRepo(repository);
+  return path && gh ? `https://github.com/${gh.owner}/${gh.repo}/blob/HEAD/${path}` : null;
+}
+
 /**
  * Resolves a `logo` or `screenshots` value to a URL the browser can load.
  * Absolute http(s) URLs are kept (GitHub blob URLs become raw ones); a path
@@ -39,11 +60,7 @@ export function publiccodeFileUrl(repository: string | undefined): string | null
  */
 export function resolvePubliccodeAsset(value: string, repository: string | undefined): string | null {
   if (/^https?:\/\//i.test(value)) return githubBlobToRaw(value);
-  if (value.startsWith('//') || /^[a-z][a-z\d+.-]*:/i.test(value)) return null;
-
-  const path = value.replace(/^\.?\//, '');
-  if (!path || path.split('/').includes('..')) return null;
-
+  const path = repositoryPath(value);
   const gh = githubRepo(repository);
-  return gh ? `${RAW_HOST}/${gh.owner}/${gh.repo}/HEAD/${path}` : null;
+  return path && gh ? `${RAW_HOST}/${gh.owner}/${gh.repo}/HEAD/${path}` : null;
 }
