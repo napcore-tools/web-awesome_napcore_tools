@@ -175,3 +175,19 @@ nap-roadworks-viewer:
       - data-quality
     standards:
       - datex-ii
+
+# redpencil.io (Belgium)
+
+redpencil-mobilitydcat-ap-validator:
+  source: https://github.com/redpencilio/app-mobilitydcatap-validator
+  napcore-tools:
+    title: redpencil.io mobilityDCAT-AP Validator
+    categories:
+      - validators
+      - metadata
+      - data-quality
+    standards:
+      - mobilitydcat-ap
+      - dcat-ap
+      - rdf
+      - shacl
