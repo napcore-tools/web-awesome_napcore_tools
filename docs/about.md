@@ -10,6 +10,8 @@ Awesome NAPCORE Tools is a [NAPCORE](https://napcore.eu)-led catalogue of tools 
 
 Tools for European mobility data are scattered across websites, repositories and organisations, so finding the right one for a task takes time. The catalogue brings them together in one place, described in the same way, sorted by [category](/categories/) and [standard](/standards/), and reviewed by the NAPCORE team.
 
+For collections with a wider scope, such as the [awesome-transit](/tools/awesome-transit) list for GTFS and public transport in general, see [Catalogues](/categories/catalogues).
+
 ## Project Background
 
 The catalogue was created in NAPCORE Task 5.2 as a shared toolbox for National Access Points and National Bodies, one step towards a harmonised data ecosystem.

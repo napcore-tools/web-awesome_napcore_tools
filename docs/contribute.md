@@ -12,6 +12,8 @@ A tool is included when:
 
 Open source tools are preferred. The criteria are discussed in [Scope & Criteria](https://github.com/napcore-tools/web-awesome_napcore_tools/discussions/categories/scope-criteria).
 
+If your tool mainly supports international standards such as GTFS and GBFS, consider adding it to the [awesome-transit](/tools/awesome-transit) list too.
+
 ## Suggest a Tool
 
 Check the [inclusion criteria](#open-tool-criteria) first, then pick one of these:
