@@ -42,3 +42,5 @@ For agents that can run code or follow links, the OKF bundle gives exact fields 
 - Start at https://awesome.napcore.eu/okf/index.md and follow its links. Which standards are related to NeTEx, and which tools support each of them?
 
 The files are rebuilt with every site update. Check the tool's own page before you rely on an answer.
+
+For questions about the standards themselves rather than the tools, ask the [NAPCORE Helpdesk](/tools/napcore-helpdesk).
