@@ -153,3 +153,15 @@ references:
     - version-tools
     - metadata
     - development
+
+catalogues:
+  title: Catalogues
+  icon: 🗂️
+  logo: /icons/categories/catalogues.svg
+  description: Other catalogues and curated lists of mobility data tools, standards and resources
+  related:
+    - references
+    - sdks
+    - converters
+    - validators
+    - data-aggregators
