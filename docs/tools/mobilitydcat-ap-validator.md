@@ -91,6 +91,7 @@ licensed under CC BY 4.0.
 
 - [Interoperability Test Bed SHACL validator](/tools/shacl-validator), the generic validator this one configures.
 - [mobilityDCAT-AP Generator Tool](/tools/mobilitydcat-generator), a form that produces mobilityDCAT-AP metadata to validate.
+- [redpencil.io mobilityDCAT-AP Validator](/tools/redpencil-mobilitydcat-ap-validator), an online validator that harvests a whole catalogue from its URL.
 
 ---
 
