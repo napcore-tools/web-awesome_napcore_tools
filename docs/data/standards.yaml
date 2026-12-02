@@ -55,8 +55,8 @@ mobilitydcat-ap:
   logo: /icons/standards/mobilitydcat-ap.png
   description: Mobility extension of DCAT-AP - metadata for mobility data portals
   domain: Transport and mobility data catalogues
-  purpose: Extension of DCAT-AP tailored for describing datasets and APIs in National Access Points (NAPs) for mobility data.
-  format_technology: RDF, DCAT vocabulary
+  purpose: Extension of DCAT-AP for describing mobility data catalogues and their datasets, as published by National Access Points (NAPs) and other mobility data portals.
+  format_technology: RDF, DCAT vocabulary, SHACL shapes
   maintainer_origin: NAPCORE (Task 4.4, Metadata Working Group)
   related_standards:
     - dcat-ap
