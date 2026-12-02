@@ -118,7 +118,12 @@ export default defineConfig({
 
     nav: [
       { text: 'Home', link: '/' },
-      { text: 'Tools', link: '/tools/' },
+      {
+        text: 'Tools',
+        link: '/tools/',
+        // Every page under the catalogue sidebar belongs to this nav item
+        activeMatch: '^/(tools|categories|standards|by-napcore)/',
+      },
       { text: 'Contribute', link: '/contribute' },
       { text: 'Blog', link: '/blog' },
       {
