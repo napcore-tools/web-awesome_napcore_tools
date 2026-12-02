@@ -9,7 +9,7 @@ status: active
 endorsed: false
 license: MIT
 repository: https://github.com/motis-project/motis
-website: https://transitous.org/
+website: null
 documentation: null
 demo: null
 developer: MOTIS Project
@@ -96,13 +96,6 @@ The system can serve multiple purposes beyond routing: it functions as a real-ti
 The tool is open source and available on GitHub:
 
 - **MOTIS**: [github.com/motis-project/motis](https://github.com/motis-project/motis)
-- **Transitous Platform**: [transitous.org](https://transitous.org/)
-
-## Transitous: Community-Powered Global Routing
-
-**Transitous** is an open data community initiative that crowd-sources a global mobility data catalog. This community-maintained catalog feeds into a hosted MOTIS router instance, making it available for FOSS (Free and Open Source Software) client applications worldwide.
-
-This collaboration demonstrates MOTIS's real-world capability to power large-scale, community-driven mobility services.
 
 ## Why This Tool Matters
 
@@ -135,17 +128,15 @@ MOTIS's modular architecture is particularly valuable - you can deploy only the 
 2. Review documentation and deployment options
 3. Configure modules based on your requirements
 4. Deploy as a complete solution or specialized service
-5. Try the live Transitous instance at [transitous.org](https://transitous.org/)
 
 ## Real-World Deployments
 
-- **Transitous**: Global community routing platform
+- **[Transitous](/tools/transitous)**: Community-run international routing service built on MOTIS
 - **MOBIDROM**: Production mobility platform
 
 ## Support & Community
 
 - **Source Code & Issues**: [GitHub Repository](https://github.com/motis-project/motis)
-- **Transitous Community**: [transitous.org](https://transitous.org/)
 
 ---
 
