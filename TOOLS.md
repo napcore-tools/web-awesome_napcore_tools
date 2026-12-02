@@ -23,8 +23,8 @@ pull request).
    minimum: `document: tool`, `title`, `description`, and `categories`.
 3. Write the page body in Markdown.
 4. End the file with `<ToolMetadata />`.
-5. Verify it builds: `npm run build`. This validates your `categories`, `standards`, and
-   `status` slugs.
+5. Verify it builds: `npm run build`. This validates your `categories`, `standards`,
+   `status`, and `maturity` slugs.
 
 The tool then appears in the catalogue grid, on its category and standard pages, and in
 search, with a page at `/tools/<slug>`.
@@ -61,6 +61,7 @@ fullDescription: A longer paragraph shown as the intro blockquote. # optional
 categories: # required: at least one valid category slug
   - validators
 status: active # recommended: active | maintenance | deprecated
+maturity: beta # optional: concept | development | beta | stable
 endorsed: false # optional: true marks the tool as "By NAPCORE"
 license: MIT # optional
 repository: https://github.com/org/my-tool # optional
@@ -88,7 +89,10 @@ Notes:
 - **Required**: `document: tool`, `title`, `description`, `categories`. A page missing
   `title` or `categories` is skipped; a missing or empty `description` is a build error.
 - **`status`** is optional but recommended; if present it must be `active`, `maintenance`,
-  or `deprecated`.
+  or `deprecated`. It says whether the tool is still looked after.
+- **`maturity`** is optional; if present it must be `concept`, `development`, `beta`, or
+  `stable`. It says how far the tool has come, independently of `status`: a beta tool is
+  usually `active`. Quick Info shows it for any value except `stable`.
 - **Omitting vs `null`**: a field you do not need can be left out entirely or set to `null`.
   Existing pages often write `repository: null` to record that the field was considered.
 - **`fullDescription`** affects only the on-page blockquote; the catalogue card always uses

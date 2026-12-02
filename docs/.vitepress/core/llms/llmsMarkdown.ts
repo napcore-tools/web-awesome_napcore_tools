@@ -128,6 +128,7 @@ export function toolQuickInfo(tool: Tool, ctx: LlmsContext): string {
     ['Documentation', tool.documentation],
     ['Demo', tool.demo],
     ['Status', tool.status],
+    ['Maturity', tool.maturity],
     ['Licence', tool.license],
     ['Developer', tool.developer],
     ['Maintained by', tool.maintainedBy],

@@ -9,6 +9,7 @@ import fs from 'fs';
 import categoriesDataLoader from '../data-loaders/categories.data';
 import type { Tool } from '../data-loaders/tools.data';
 import { validateStandards } from './standards';
+import { TOOL_MATURITIES, TOOL_STATUSES } from '../utils/toolStatus';
 import { type ValidationError, type ValidationResult, handleValidationResult } from './utils';
 
 // Validation cache - maps filename to last modification time (mtime)
@@ -23,8 +24,8 @@ if (!globalWithCache.__toolValidationCache) {
 }
 const validationCache: Map<string, number> = globalWithCache.__toolValidationCache;
 
-// Valid status values
-const VALID_STATUSES: string[] = ['active', 'maintenance', 'deprecated'] as const;
+const VALID_STATUSES: readonly string[] = TOOL_STATUSES;
+const VALID_MATURITIES: readonly string[] = TOOL_MATURITIES;
 
 /**
  * Validate tool categories against defined CATEGORIES
@@ -157,6 +158,23 @@ function validateStatus(tool: Partial<Tool>, _filename: string): ValidationError
 }
 
 /**
+ * Validate the optional maturity field
+ *
+ * @param tool - Partial tool object containing maturity field
+ * @returns Array of validation errors (empty if valid or absent)
+ */
+function validateMaturity(tool: Partial<Tool>): ValidationError[] {
+  if (tool.maturity == null || VALID_MATURITIES.includes(tool.maturity)) return [];
+  return [
+    {
+      field: 'maturity',
+      message: `Invalid maturity "${tool.maturity}". Valid values: ${VALID_MATURITIES.join(', ')}`,
+      severity: 'error',
+    },
+  ];
+}
+
+/**
  * Main validation function - aggregates all validations
  *
  * @param tool - Partial tool object to validate
@@ -170,6 +188,7 @@ export function validateTool(tool: Partial<Tool>, filename: string): ValidationR
   allErrors.push(...validateRequiredFields(tool, filename));
   allErrors.push(...validateCategories(tool, filename));
   allErrors.push(...validateStatus(tool, filename));
+  allErrors.push(...validateMaturity(tool));
   allErrors.push(...validateStandards(tool, filename));
 
   // Separate errors and warnings
@@ -199,6 +218,7 @@ export function validateRegistryOverride(slug: string, override: Partial<Omit<To
   if (override.status !== undefined) {
     allErrors.push(...validateStatus(override, slug));
   }
+  allErrors.push(...validateMaturity(override));
 
   const errors = allErrors.filter((e) => e.severity === 'error');
   const warnings = allErrors.filter((e) => e.severity === 'warning');

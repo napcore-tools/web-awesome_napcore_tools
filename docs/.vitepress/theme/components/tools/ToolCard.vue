@@ -2,7 +2,7 @@
   <div class="tool-card">
     <div class="tool-card-header">
       <div v-if="tool.status !== 'active'" :class="['tool-status', tool.status]">
-        {{ statusEmoji }} {{ statusLabel }}
+        {{ status.emoji }} {{ status.label }}
       </div>
       <h3 class="tool-card-title">
         <a :href="withBase(`/tools/${tool.slug}`)">{{ tool.title }}</a>
@@ -33,6 +33,7 @@
 import { computed } from 'vue';
 import type { Tool } from '@/core/data-loaders/tools.data';
 import { withBase } from 'vitepress';
+import { statusDisplay } from '@/core/utils/toolStatus';
 
 interface Props {
   tool: Tool;
@@ -41,29 +42,5 @@ interface Props {
 
 const props = defineProps<Props>();
 
-const statusEmoji = computed(() => {
-  switch (props.tool.status) {
-    case 'active':
-      return '🟢';
-    case 'maintenance':
-      return '🟡';
-    case 'deprecated':
-      return '🔴';
-    default:
-      return '⚪';
-  }
-});
-
-const statusLabel = computed(() => {
-  switch (props.tool.status) {
-    case 'active':
-      return 'Active';
-    case 'maintenance':
-      return 'Maintenance';
-    case 'deprecated':
-      return 'Deprecated';
-    default:
-      return 'Unknown';
-  }
-});
+const status = computed(() => statusDisplay(props.tool.status));
 </script>

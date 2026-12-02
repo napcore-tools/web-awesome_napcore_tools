@@ -3,7 +3,11 @@
     <tbody>
       <tr v-if="tool.status && tool.status !== 'active'">
         <td><strong>Status</strong></td>
-        <td>{{ statusEmoji }} {{ statusLabel }}</td>
+        <td>{{ status.emoji }} {{ status.label }}</td>
+      </tr>
+      <tr v-if="showMaturity(tool.maturity)">
+        <td><strong>Maturity</strong></td>
+        <td>{{ maturityLabel(tool.maturity) }}</td>
       </tr>
       <tr v-if="tool.endorsed">
         <td><strong>Provenance</strong></td>
@@ -65,6 +69,7 @@
 import { computed } from 'vue';
 import { useData } from 'vitepress';
 import { data as tools } from '../../../core/data-loaders/tools.data';
+import { maturityLabel, showMaturity, statusDisplay } from '../../../core/utils/toolStatus';
 
 const { page } = useData();
 
@@ -73,31 +78,7 @@ const tool = computed(() => {
   return tools.find((t) => t.slug === slug);
 });
 
-const statusEmoji = computed(() => {
-  switch (tool.value?.status) {
-    case 'active':
-      return '🟢';
-    case 'maintenance':
-      return '🟡';
-    case 'deprecated':
-      return '🔴';
-    default:
-      return '⚪';
-  }
-});
-
-const statusLabel = computed(() => {
-  switch (tool.value?.status) {
-    case 'active':
-      return 'Active';
-    case 'maintenance':
-      return 'Maintenance';
-    case 'deprecated':
-      return 'Deprecated';
-    default:
-      return 'Unknown';
-  }
-});
+const status = computed(() => statusDisplay(tool.value?.status));
 
 // `URL.hostname` is always ASCII: "zügli.app" becomes "xn--zgli-0ra.app". Keep the host as
 // it is written in the frontmatter, provided it is the same host the link leads to.

@@ -12,7 +12,7 @@ vi.mock('@/core/validation/utils', () => ({
 }));
 
 // Import after mocking
-import { validateTool } from '@/core/validation/tools';
+import { validateRegistryOverride, validateTool } from '@/core/validation/tools';
 
 describe('toolValidation', () => {
   const validTool: Partial<Tool> = {
@@ -204,6 +204,34 @@ describe('toolValidation', () => {
 
       const statusWarnings = result.warnings.filter((e) => e.field === 'status');
       expect(statusWarnings.length).toBeGreaterThan(0);
+    });
+  });
+
+  describe('Maturity Validation', () => {
+    it.each(['concept', 'development', 'beta', 'stable'])('should accept maturity "%s"', (maturity) => {
+      const result = validateTool({ ...validTool, maturity }, 'test-tool.md');
+      expect(result.errors.filter((e) => e.field === 'maturity')).toHaveLength(0);
+    });
+
+    it('should accept a tool without maturity, without a warning', () => {
+      const result = validateTool(validTool, 'test-tool.md');
+      expect([...result.errors, ...result.warnings].filter((e) => e.field === 'maturity')).toHaveLength(0);
+    });
+
+    it('should accept maturity set to null', () => {
+      const result = validateTool({ ...validTool, maturity: null as unknown as string }, 'test-tool.md');
+      expect(result.errors.filter((e) => e.field === 'maturity')).toHaveLength(0);
+    });
+
+    it('should fail validation with an unknown maturity', () => {
+      const result = validateTool({ ...validTool, maturity: 'obsolete' }, 'test-tool.md');
+      expect(result.valid).toBe(false);
+      expect(result.errors.filter((e) => e.field === 'maturity')).toHaveLength(1);
+    });
+
+    it('should check maturity in a registry override', () => {
+      expect(validateRegistryOverride('x', { maturity: 'beta' }).valid).toBe(true);
+      expect(validateRegistryOverride('x', { maturity: 'alpha' }).valid).toBe(false);
     });
   });
 

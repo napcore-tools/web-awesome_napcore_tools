@@ -236,6 +236,32 @@ describe('tools.data', () => {
     });
   });
 
+  describe('publiccode developmentStatus', () => {
+    const fromStatus = (developmentStatus: string | undefined) =>
+      toolFromPubliccode('x', undefined, developmentStatus ? { developmentStatus } : {});
+
+    it.each(['concept', 'development', 'beta', 'stable'])('keeps "%s" as maturity, with status active', (value) => {
+      const tool = fromStatus(value);
+      expect(tool?.maturity).toBe(value);
+      expect(tool?.status).toBe('active');
+    });
+
+    it('turns obsolete into status deprecated, without a maturity', () => {
+      const tool = fromStatus('obsolete');
+      expect(tool?.status).toBe('deprecated');
+      expect(tool?.maturity).toBeUndefined();
+    });
+
+    it('leaves maturity unset without a developmentStatus', () => {
+      expect(fromStatus(undefined)?.maturity).toBeUndefined();
+    });
+
+    it('lets a registry override win', () => {
+      const tool = toolFromPubliccode('x', { maturity: 'stable' }, { developmentStatus: 'beta' });
+      expect(tool?.maturity).toBe('stable');
+    });
+  });
+
   describe('publiccode sanitisation', () => {
     const sanitise = (record: Record<string, unknown>) => {
       const cuts: string[] = [];

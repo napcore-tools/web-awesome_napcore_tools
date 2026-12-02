@@ -50,7 +50,9 @@ All user-facing content must use **British English** spelling. Key differences:
 
 Tool pages live in `docs/tools/*.md` with YAML frontmatter containing metadata:
 - `title`, `description`, `categories`, `status`, `license`
-- Optional: `repository`, `website`, `documentation`, `demo`, `developer`, `maintainedBy`, `mainContributor`, `technology`
+- Optional: `maturity`, `repository`, `website`, `documentation`, `demo`, `developer`, `maintainedBy`, `mainContributor`, `technology`
+- `status` (active | maintenance | deprecated) is upkeep; `maturity` (concept | development | beta | stable) is
+  readiness. Both vocabularies live in `docs/.vitepress/core/utils/toolStatus.ts`
 - Arrays: `standards`, `tags`
 
 ### Components

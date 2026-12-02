@@ -29,7 +29,11 @@
       <tbody>
         <tr v-if="t.status && t.status !== 'active'">
           <td><strong>Status</strong></td>
-          <td>🔴 Deprecated</td>
+          <td>{{ statusDisplay(t.status).emoji }} {{ statusDisplay(t.status).label }}</td>
+        </tr>
+        <tr v-if="showMaturity(t.maturity)">
+          <td><strong>Maturity</strong></td>
+          <td>{{ maturityLabel(t.maturity) }}</td>
         </tr>
         <tr v-if="resolvedCategories.length">
           <td><strong>Categories</strong></td>
@@ -252,6 +256,7 @@ import type { Tool } from '../../core/data-loaders/tools.data';
 import { resolveCategories } from '@/core/metadata/categories';
 import { resolveStandards } from '@/core/metadata/standards';
 import { publiccodeFileUrl, resolvePubliccodeAsset } from '@/core/utils/publiccodeUrls';
+import { maturityLabel, showMaturity, statusDisplay } from '@/core/utils/toolStatus';
 
 const { params: p } = useData();
 

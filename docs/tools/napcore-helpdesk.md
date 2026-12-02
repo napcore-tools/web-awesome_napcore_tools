@@ -6,6 +6,7 @@ fullDescription: A question-and-answer service for implementers of the European 
 categories:
   - references
 status: active
+maturity: beta
 endorsed: true
 license: AGPL-3.0-only
 repository: https://github.com/UM-KGPI/NapcoreHelpdesk

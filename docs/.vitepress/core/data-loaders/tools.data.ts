@@ -5,6 +5,7 @@ import { fileURLToPath } from 'url';
 import { parse as parseYaml } from 'yaml';
 import { validateToolWithCache, validateRegistryWithCache } from '../validation/tools';
 import { reportParseError } from '../validation/utils';
+import { TOOL_MATURITIES } from '../utils/toolStatus';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -15,6 +16,8 @@ export interface Tool {
   description: string;
   categories: string[];
   status: string;
+  /** concept | development | beta | stable; see core/utils/toolStatus.ts */
+  maturity?: string;
   endorsed?: boolean;
   license?: string;
   repository?: string;
@@ -78,6 +81,14 @@ export interface RegistryEntry {
 /** Maps publiccode.yml `developmentStatus` to the site's two-value vocabulary. */
 export function mapStatus(developmentStatus: string | undefined): string {
   return developmentStatus === 'obsolete' ? 'deprecated' : 'active';
+}
+
+/**
+ * Maps publiccode.yml `developmentStatus` to `maturity`. The values are shared, except
+ * `obsolete`, which `mapStatus()` already turns into `status: deprecated`.
+ */
+export function mapMaturity(developmentStatus: string | undefined): string | undefined {
+  return (TOOL_MATURITIES as readonly string[]).includes(developmentStatus ?? '') ? developmentStatus : undefined;
 }
 
 /**
@@ -282,6 +293,7 @@ export function toolFromPubliccode(
     description: (pcDesc.shortDescription as string)?.trim() || '',
     categories: [],
     status: mapStatus(publiccode.developmentStatus as string | undefined),
+    maturity: mapMaturity(publiccode.developmentStatus as string | undefined),
     standards: [],
     license: (pcLegal.license as string) || undefined,
     repository: (publiccode.url as string) || undefined,
@@ -337,6 +349,7 @@ export default {
           description: data.description || '',
           categories: Array.isArray(data.categories) ? data.categories : [data.categories],
           status: data.status || 'unknown',
+          maturity: data.maturity ?? undefined,
           endorsed: data.endorsed,
           license: data.license,
           repository: data.repository,

@@ -108,8 +108,8 @@ authoritative lists live in:
 Use the top-level YAML key of each entry as the slug (e.g. `validators`, `route-planners`;
 `datex-ii`, `netex`, `gtfs`). At least one category is expected; standards are optional.
 
-These values are **validated at build time**. An unknown category, standard, or status
-slug, in either a `napcore-tools` block or a `.md` page, is reported by the build, so a typo
+These values are **validated at build time**. An unknown category, standard, status, or
+maturity slug, in either a `napcore-tools` block or a `.md` page, is reported by the build, so a typo
 will not slip through. Run `npm run build` (or let CI do it) to check.
 
 ---
@@ -156,7 +156,7 @@ values below.
 | `legal.license`                   | `license`                                  |
 | `legal.mainCopyrightOwner`        | `developer`                                |
 | `maintenance.contacts[].name`     | `maintainedBy` (or `contractors[].name`)   |
-| `developmentStatus`               | `status` (see notes)                       |
+| `developmentStatus`               | `status` and `maturity` (see notes)        |
 | `releaseDate`                     | `lastUpdated` (it is the _latest_ release) |
 | `softwareVersion`                 | `softwareVersion`                          |
 | `tags`                            | `tags`                                     |
@@ -170,8 +170,10 @@ Fields with no `publiccode.yml` equivalent (`categories`, `standards`, `endorsed
 - **Categories**: `publiccode.yml` uses a fixed vocabulary for public-administration
   software (`financial-reporting`, `hr`, `it-development`, …), incompatible with our
   ITS/mobility taxonomy. Always assign categories in `napcore-tools`.
-- **`developmentStatus`**: mapped coarsely. `obsolete` becomes `deprecated`, everything else
-  becomes `active`. Set `status` in `napcore-tools` for `maintenance` or finer control.
+- **`developmentStatus`**: feeds two fields. `maturity` takes the value as it is
+  (`concept`, `development`, `beta` or `stable`); `obsolete` leaves `maturity` unset and
+  makes `status` `deprecated`. Any other value makes `status` `active`. Set `status` in
+  `napcore-tools` for `maintenance`, and `maturity` to override the project's own value.
 - **`maintainedBy`**: all named `contacts` (or `contractors` when there are no contacts),
   up to ten; any further ones are summarised as "+N more", linking to the Contacts section.
 - **`standards`, `endorsed`**: no `publiccode.yml` equivalent; set them in `napcore-tools`.

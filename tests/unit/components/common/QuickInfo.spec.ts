@@ -61,6 +61,18 @@ const mockTools = vi.hoisted(() => [
     title: 'Bare Tool',
     status: 'active',
   },
+  {
+    slug: 'beta-tool',
+    title: 'Beta Tool',
+    status: 'active',
+    maturity: 'beta',
+  },
+  {
+    slug: 'stable-tool',
+    title: 'Stable Tool',
+    status: 'active',
+    maturity: 'stable',
+  },
 ]);
 
 vi.mock('@/core/data-loaders/tools.data', () => ({
@@ -105,6 +117,27 @@ describe('QuickInfo Component', () => {
       pageState.relativePath = 'tools/full-tool.md';
       const wrapper = mount(QuickInfo);
       expect(wrapper.text()).toContain('Maintenance');
+    });
+  });
+
+  describe('Maturity Field', () => {
+    it('should display a maturity row for a beta tool', () => {
+      pageState.relativePath = 'tools/beta-tool.md';
+      const wrapper = mount(QuickInfo);
+      expect(wrapper.text()).toContain('Maturity');
+      expect(wrapper.text()).toContain('Beta');
+    });
+
+    it('should not display a maturity row for a stable tool', () => {
+      pageState.relativePath = 'tools/stable-tool.md';
+      const wrapper = mount(QuickInfo);
+      expect(wrapper.text()).not.toContain('Maturity');
+    });
+
+    it('should not display a maturity row when maturity is not set', () => {
+      pageState.relativePath = 'tools/minimal-tool.md';
+      const wrapper = mount(QuickInfo);
+      expect(wrapper.text()).not.toContain('Maturity');
     });
   });
 
