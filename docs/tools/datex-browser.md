@@ -5,7 +5,6 @@ description: Wikipedia-style browser for exploring the DATEX II data model
 fullDescription: Wikipedia-style browser for exploring the DATEX II data model. Essential daily reference for DATEX II implementers.
 categories:
   - development
-  - converters
 status: active
 endorsed: true
 license: MIT

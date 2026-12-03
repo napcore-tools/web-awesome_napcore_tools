@@ -4,7 +4,6 @@ title: XSD-Browser
 description: Generates interactive, self-contained HTML documentation from XSD (XML Schema Definition)
 fullDescription:
 categories:
-  - converters
   - development
 status: active
 endorsed: false
